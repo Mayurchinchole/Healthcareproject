@@ -1,0 +1,16 @@
+{
+	"name": "mayurc10",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "fe5c907c-c009-45a3-8387-d438aa29042b",
+		"tenantId": "55818e2c-9714-45bd-bd16-d74544c079f7"
+	}
+}

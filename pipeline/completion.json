@@ -1,0 +1,77 @@
+{
+	"name": "completion",
+	"properties": {
+		"activities": [
+			{
+				"name": "Execute Pipeline1",
+				"type": "ExecutePipeline",
+				"dependsOn": [],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pipeline1",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true
+				}
+			},
+			{
+				"name": "Execute Pipeline2",
+				"type": "ExecutePipeline",
+				"dependsOn": [
+					{
+						"activity": "Execute Pipeline1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"pipeline": {
+						"referenceName": "pipeline2",
+						"type": "PipelineReference"
+					},
+					"waitOnCompletion": true,
+					"parameters": {
+						"excepted_tables": {
+							"value": "@activity('Execute Pipeline1').output.pipelineReturnValue.expected_tables",
+							"type": "Expression"
+						},
+						"batch_Id": {
+							"value": "@activity('Execute Pipeline1').output.pipelineReturnValue.batch_id",
+							"type": "Expression"
+						},
+						"high_watermark": {
+							"value": "@activity('Execute Pipeline1').output.pipelineReturnValue.high_watermark",
+							"type": "Expression"
+						}
+					}
+				}
+			}
+		],
+		"parameters": {
+			"batch_id": {
+				"type": "string",
+				"defaultValue": "@pipeline().RunId"
+			},
+			"expected_tables": {
+				"type": "string",
+				"defaultValue": "@length(activity('GetTables').output.value)"
+			},
+			"high_watermark": {
+				"type": "string",
+				"defaultValue": "@activity('GetWindow').output.firstRow.high_watermark"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-11-27T12:16:08Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
